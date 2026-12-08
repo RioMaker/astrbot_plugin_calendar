@@ -83,9 +83,7 @@ def _date_info(day, boundary):
         if boundary == "lichun"
         else lunar.getYearInGanZhi()
     )
-    lunar_month = (
-        ("闰" if lunar.getMonth() < 0 else "") + lunar.getMonthInChinese() + "月"
-    )
+    lunar_month = lunar.getMonthInChinese() + "月"
     festivals = list(dict.fromkeys(solar.getFestivals() + lunar.getFestivals()))
     return {
         "date": day.isoformat(),

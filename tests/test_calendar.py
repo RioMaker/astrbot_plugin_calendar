@@ -38,6 +38,14 @@ def test_leap_day_and_lunar_festival():
     }
 
 
+def test_leap_month_is_marked_once_in_full_and_grid_labels():
+    ordinary = date_info(date(2025, 7, 24))
+    leap = date_info(date(2025, 7, 25))
+    assert ordinary["lunar"] == "六月三十"
+    assert leap["lunar"] == "闰六月初一"
+    assert leap["lunar_short"] == "闰六月"
+
+
 def test_year_boundary_is_explicit_and_different_between_lichun_and_new_year():
     before_spring = date(2024, 2, 5)
     assert (
